@@ -20,7 +20,7 @@ IconData getIconByKategori(String kategori){
 }
 
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   MyApp({super.key});
 
   //List Data Barang
@@ -38,29 +38,69 @@ class MyApp extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) {
+  State<MyApp> createState() => _MyAppState();
+}
 
-    
+  class _MyAppState extends State<MyApp> {
+    late TextEditingController _controller;
+    String kataCari = '';
+
+    @override
+    void initState() {
+      super.initState();
+      _controller = TextEditingController();
+    }
+
+    @override
+    void dispose() {
+      _controller.dispose();
+      super.dispose();
+    }
+
+  @override
+  Widget build(BuildContext context) {   
   //Ngecek barang yang stoknya masih ada
   final barangTersedia =
-      daftarBarang.where((barang) => barang['Stok'] > 0).toList();
+      widget.daftarBarang.where((barang) => barang['Stok'] > 0).toList();
+
+  final hasilCari = barangTersedia
+  .where((b) => b['nama'].toLowerCase().contains(kataCari))
+  .toList();
       
     return MaterialApp(
       home: Scaffold(
         appBar: AppBar(title: const Text('Koperasi Sekolah')),
-        body: ListView.builder(
-          itemCount: barangTersedia.length,
-          itemBuilder: (context, index) {
-            final barang = barangTersedia[index];
-            return BarangCard(
-              nama: barang['nama'], 
-              hargaAnggota: barang['Anggota'], 
-              stok: barang['Stok'],
-              kategori: barang['Kategori'],
-              sorot: barang['Stok'] < 10,
-              );
-          }
-        ),
+        body: Column(
+          children: [
+            TextField(
+              controller: _controller,
+              decoration: const InputDecoration(
+                labelText: 'Cari Barang...',
+                prefixIcon: Icon(Icons.search),
+              ),
+              onChanged: (nilai) {
+                setState(() {
+                  kataCari = nilai.toLowerCase();
+                });
+              },
+            ),
+            Expanded(
+              child: ListView.builder(
+                itemCount: hasilCari.length,
+                itemBuilder: (context, index) {
+                  final barang = hasilCari[index];
+                  return BarangCard(
+                    nama: barang['nama'],
+                    hargaAnggota: barang['Anggota'],
+                    stok: barang['Stok'],
+                    kategori: barang['Kategori'],
+                  );
+                },
+              ),
+            ),
+          ]
+
+        )
     )
     );
   }
