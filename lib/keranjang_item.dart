@@ -51,7 +51,12 @@ class _KeranjangItemState extends State<KeranjangItem> {
           },
         ),
         const SizedBox(width: 8),
-        Text('Rp${jumlah * widget.harga}')
+        Text('Rp${jumlah * widget.harga}',
+        style: const TextStyle(
+          fontSize: 12,
+          color: Colors.green, 
+          fontWeight: FontWeight.bold),
+        ),
       ],
     );
   }

@@ -84,18 +84,37 @@ class MyApp extends StatefulWidget {
                 });
               },
             ),
+            Text('Lebar layar: ' + MediaQuery.of(context).size.width.toString()),
             Expanded(
-              child: ListView.builder(
-                itemCount: hasilCari.length,
-                itemBuilder: (context, index) {
-                  final barang = hasilCari[index];
-                  return BarangCard(
-                    nama: barang['nama'],
-                    hargaAnggota: barang['Anggota'],
-                    stok: barang['Stok'],
-                    kategori: barang['Kategori'],
+              child: LayoutBuilder(
+                builder: (context,  constraints) {
+                  int kolom;
+                  if (constraints.maxWidth < 600) {
+                    kolom = 1;
+                  } else if (constraints.maxWidth < 900) {
+                    kolom = 2;
+                  } else {
+                    kolom = 3;
+                  }
+
+                  return GridView.builder(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: kolom,
+                      childAspectRatio: 3,
+                    ),
+                    itemCount: hasilCari.length,
+                    itemBuilder: (context, index) {
+                      final barang = hasilCari[index];
+                      return BarangCard(
+                        nama: barang['nama'],
+                        hargaAnggota: barang['Anggota'],
+                        stok: barang['Stok'],
+                        kategori: barang['Kategori'],
+                        sorot: barang['Stok'] < 5,
+                      );
+                    },
                   );
-                },
+                } 
               ),
             ),
           ]
