@@ -84,7 +84,6 @@ class MyApp extends StatefulWidget {
                 });
               },
             ),
-            Text('Lebar layar: ' + MediaQuery.of(context).size.width.toString()),
             Expanded(
               child: LayoutBuilder(
                 builder: (context,  constraints) {
