@@ -25,7 +25,7 @@ class MyApp extends StatefulWidget {
 
   //List Data Barang
   final List<Map<String, dynamic>> daftarBarang = [
-    {'nama': 'Buku Tulis', 'Anggota': 3000, 'Umum': 3500, 'Stok': 40, 'Kategori': 'ATK'},
+    {'nama': 'Buku Tulis Bergaris 58 Lembar Sampul Tebal', 'Anggota': 3000, 'Umum': 3500, 'Stok': 40, 'Kategori': 'ATK'},
     {'nama': 'Pulpen', 'Anggota': 2500, 'Umum': 3000, 'Stok': 25, 'Kategori': 'ATK'},
     {'nama': 'Roti', 'Anggota': 5000, 'Umum': 5500, 'Stok': 15, 'Kategori': 'Makanan'},
     {'nama': 'Pengapus', 'Anggota': 1500, 'Umum': 2000, 'Stok': 20, 'Kategori': 'ATK'},
